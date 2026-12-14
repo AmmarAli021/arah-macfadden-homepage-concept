@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Homepage concept · Sarah Macfadden Jewelry · by Creative Tugs</title>
+<meta name="description" content="Concept homepage for Sarah Macfadden Jewelry, applying the CRO and UI/UX audit by Creative Tugs. Not the live store.">
+<meta name="robots" content="noindex">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&family=Marcellus&family=Marcellus+SC&display=swap');
+:root{
+  --ink:#1e1b18; --bone:#f5f1eb; --sand:#ebe4d9; --muted:#6f675f; --line:#e4ddd3; --gold:#a7854f;
+  --note:#c8643f; --white:#fff;
+  --serif:'Marcellus',Georgia,serif; --caps:'Marcellus SC','Marcellus',Georgia,serif; --sans:'Jost',system-ui,sans-serif;
+  --wrap:1240px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:var(--sans);font-weight:400;color:var(--ink);background:var(--white);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 28px}
+.eyebrow{font-family:var(--caps);font-size:13px;letter-spacing:.22em;text-transform:lowercase;color:var(--gold);margin:0 0 12px}
+h1,h2,h3{font-family:var(--serif);font-weight:400;margin:0;line-height:1.12}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:15px 28px;font:500 12.5px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;border:1px solid var(--ink);transition:.2s}
+.btn.dark{background:var(--ink);color:#fff}
+.btn.dark:hover{background:#000}
+.btn.line{background:transparent;color:var(--ink)}
+.btn.line:hover{background:var(--ink);color:#fff}
+.btn.light{background:#fff;color:var(--ink);border-color:#fff}
+.btn.light:hover{background:var(--bone)}
+.btn.ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.75)}
+.btn.ghost:hover{background:rgba(255,255,255,.12)}
+.link{font:500 12.5px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;border-bottom:1px solid currentColor;padding-bottom:5px;white-space:nowrap}
+
+/* concept ribbon */
+.concept{background:#111;color:#cfcfcf;font-size:12.5px;letter-spacing:.02em}
+.concept .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:38px}
+.concept b{color:#fff;font-weight:500}
+.concept .by{color:#f3a77d}
+.rib-r{display:flex;align-items:center;gap:16px}
+.rib-notes{border:1px solid #555;border-radius:20px;padding:4px 12px;font-size:12px;color:#fff}
+body.notes .rib-notes{background:var(--note);border-color:var(--note)}
+
+/* announcement */
+.announce{background:var(--bone);border-bottom:1px solid var(--line);font-size:13px;color:#3d3833}
+.announce .wrap{display:flex;justify-content:center;gap:28px;min-height:40px;align-items:center;flex-wrap:wrap;text-align:center}
+.announce span{display:inline-flex;align-items:center;gap:8px}
+.announce span+span::before{content:'';width:4px;height:4px;border-radius:50%;background:var(--gold);margin-right:20px}
+.announce a{border-bottom:1px solid currentColor}
+
+/* header */
+header.site{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.97);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.hbar{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:78px}
+.hleft,.hright{display:flex;align-items:center;gap:6px}
+.hright{justify-content:flex-end}
+.logo img{height:30px;width:auto}
+.icon{width:42px;height:42px;display:inline-flex;align-items:center;justify-content:center;position:relative}
+.icon svg{width:21px;height:21px;fill:none;stroke:var(--ink);stroke-width:1.4}
+.icon .count{position:absolute;top:5px;right:3px;min-width:17px;height:17px;border-radius:9px;background:var(--ink);color:#fff;font-size:10.5px;line-height:17px;text-align:center;padding:0 4px}
+.searchbtn{display:flex;align-items:center;gap:8px;font-size:13.5px;color:var(--muted);border:1px solid var(--line);padding:9px 14px;border-radius:30px;min-width:220px}
+.searchbtn svg{width:16px;height:16px;fill:none;stroke:var(--muted);stroke-width:1.6}
+nav.main{display:flex;justify-content:center;gap:34px;height:46px;align-items:center;font-family:var(--caps);font-size:15px;letter-spacing:.1em;text-transform:lowercase}
+nav.main a{position:relative;padding:4px 0;white-space:nowrap}
+nav.main a:hover{color:var(--gold)}
+nav.main a.hot::after{content:'';position:absolute;top:2px;right:-9px;width:5px;height:5px;border-radius:50%;background:var(--note)}
+.m-only{display:none}
+
+/* hero */
+.hero{position:relative;height:min(78vh,700px);min-height:520px;overflow:hidden;background:#2a211c}
+.hero picture,.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 40%}
+.hero .shade{position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(20,14,10,.8) 0%,rgba(20,14,10,.6) 36%,rgba(20,14,10,.1) 62%,rgba(20,14,10,0) 75%)}
+.hero .wrap{position:relative;z-index:2;height:100%;display:flex;flex-direction:column;justify-content:center}
+.hero .copy{max-width:540px;color:#fff}
+.hero .eyebrow{color:#f0d7ab}
+.hero h1{font-size:clamp(38px,5vw,62px);letter-spacing:-.005em}
+.hero p{font-size:18px;font-weight:300;line-height:1.55;color:#f1ebe4;margin:18px 0 30px;max-width:460px}
+.hero .ctas{display:flex;gap:12px;flex-wrap:wrap}
+.hero .assure{margin-top:22px;font-size:13.5px;color:#e9e0d6;display:flex;gap:18px;flex-wrap:wrap}
+.hero .assure span::before{content:'\2713';margin-right:7px;color:#f0d7ab}
+
+/* trust row */
+.trust{border-bottom:1px solid var(--line)}
+.trust .wrap{display:grid;grid-template-columns:repeat(4,1fr)}
+.trust a{display:flex;gap:14px;align-items:flex-start;padding:24px 18px;border-right:1px solid var(--line);transition:background .2s}
+.trust a:last-child{border-right:0}
+.trust a:hover{background:var(--bone)}
+.trust svg{flex:none;width:26px;height:26px;fill:none;stroke:var(--gold);stroke-width:1.3;margin-top:2px}
+.trust strong{display:block;font-family:var(--serif);font-weight:400;font-size:17px;line-height:1.3}
+.trust small{display:block;font-size:13px;color:var(--muted);line-height:1.45;margin-top:3px}
+.trust small u{text-decoration:none;border-bottom:1px solid var(--line)}
+
+/* sections */
+section.block{padding:84px 0}
+.sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:36px}
+.sec-head h2{font-size:clamp(30px,3.4vw,40px)}
+.sec-head p{margin:10px 0 0;color:var(--muted);max-width:560px}
+
+/* product cards */
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:36px 22px}
+.card{position:relative}
+.mwrap{position:relative}
+.card .media{position:relative;display:block;aspect-ratio:4/5;overflow:hidden;background:var(--bone)}
+.card .media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .45s ease,transform .8s ease}
+.card .media .b{opacity:0}
+.card:hover .media .b{opacity:1}
+.card:hover .media img{transform:scale(1.03)}
+.badge{position:absolute;top:12px;left:12px;background:rgba(255,255,255,.94);font-size:11px;letter-spacing:.14em;text-transform:uppercase;padding:5px 9px;font-weight:500}
+.heart{position:absolute;top:10px;right:10px;width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.94);display:flex;align-items:center;justify-content:center;z-index:2}
+.heart svg{width:18px;height:18px;fill:none;stroke:var(--ink);stroke-width:1.5;transition:.2s}
+.heart[aria-pressed="true"] svg{fill:var(--note);stroke:var(--note)}
+.quick{position:absolute;left:12px;right:12px;bottom:12px;height:44px;background:var(--ink);color:#fff;font:500 12px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;opacity:0;transform:translateY(6px);transition:.25s;z-index:2}
+.card:hover .quick,.quick:focus{opacity:1;transform:none}
+.card .info{padding-top:14px;min-height:74px}
+.card h3{font-size:17px;line-height:1.3}
+.card .row{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:5px;font-size:15px}
+.card .price{font-weight:500}
+.also{display:inline-flex;align-items:center;gap:5px;font-size:12.5px;color:var(--muted)}
+.also span:last-child{margin-left:3px}
+.sw{width:13px;height:13px;border-radius:50%;display:inline-block;border:1px solid rgba(0,0,0,.12)}
+.sw-silver{background:linear-gradient(135deg,#f2f3f5,#b9bdc3)}
+.sw-gold{background:linear-gradient(135deg,#f3d798,#c39a4c)}
+.sw-oxidized{background:linear-gradient(135deg,#7a7a7a,#2f2f2f)}
+
+/* tiles */
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.tile{position:relative;display:block;aspect-ratio:3/4;overflow:hidden;background:var(--sand)}
+.tile img{width:100%;height:100%;object-fit:cover;transition:transform .8s ease}
+.tile:hover img{transform:scale(1.04)}
+.tile::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 45%,rgba(0,0,0,.62) 100%)}
+.tile .cap{position:absolute;left:20px;right:20px;bottom:20px;color:#fff;z-index:2;display:flex;flex-direction:column;gap:4px}
+.tile .cap strong{font-family:var(--serif);font-weight:400;font-size:24px;line-height:1.15}
+.tile .cap span{font-size:13.5px;color:#eee6dc}
+.tile .cap em{font-style:normal;font-size:12px;letter-spacing:.16em;text-transform:uppercase;margin-top:8px;opacity:.9}
+.gifts{background:var(--bone)}
+.giftnote{display:inline-flex;gap:10px;align-items:center;background:#fff;border:1px solid var(--line);padding:10px 16px;font-size:14px;margin-top:14px}
+.giftnote svg{width:18px;height:18px;fill:none;stroke:var(--gold);stroke-width:1.5}
+
+/* maker */
+.maker{background:var(--sand)}
+.maker .wrap{display:grid;grid-template-columns:1.05fr 1fr;gap:72px;align-items:center}
+.maker img{width:100%;aspect-ratio:4/3;object-fit:cover;filter:grayscale(1)}
+.maker h2{font-size:clamp(30px,3.4vw,42px);margin-bottom:18px}
+.maker p{color:#3e3833;font-size:17px;font-weight:300;line-height:1.7;margin:0 0 28px}
+.maker .ctas{display:flex;gap:12px;flex-wrap:wrap}
+.facts{display:flex;gap:34px;margin:0 0 30px;padding:18px 0;border-top:1px solid #d8cfc2;border-bottom:1px solid #d8cfc2}
+.facts b{display:block;font-family:var(--serif);font-weight:400;font-size:24px}
+.facts span{font-size:13px;color:var(--muted)}
+
+/* stockists */
+.stock{padding:44px 0;border-bottom:1px solid var(--line);text-align:center}
+.stock .eyebrow{margin-bottom:14px}
+.stock ul{list-style:none;margin:0;padding:0;display:flex;justify-content:center;flex-wrap:wrap;gap:10px 34px;font-family:var(--caps);font-size:18px;letter-spacing:.06em;text-transform:lowercase;color:#4a443e}
+
+/* email */
+.join{background:var(--ink);color:#fff}
+.join .wrap{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+.join h2{font-size:clamp(30px,3.2vw,40px)}
+.join p{color:#cfc7bd;margin:12px 0 0;font-weight:300;font-size:17px}
+.join ul{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:8px;color:#e6ddd2;font-size:15px}
+.join li::before{content:'\2713';color:#e9c98f;margin-right:10px}
+.join form{display:flex;border:1px solid #6b635b}
+.join input{flex:1;min-width:0;background:transparent;border:0;color:#fff;font:400 16px var(--sans);padding:18px 20px;outline:none}
+.join input::placeholder{color:#a69d93}
+.join form .btn{border:0}
+.join .fine{font-size:12.5px;color:#a69d93;margin-top:12px}
+.join .ok{display:none;margin-top:14px;color:#e9c98f;font-size:14px}
+
+/* footer */
+footer{background:#141210;color:#d9d1c7;padding:64px 0 34px;font-size:14.5px}
+.fgrid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:40px}
+footer h4{font-family:var(--caps);font-weight:400;font-size:15px;letter-spacing:.14em;text-transform:lowercase;color:#fff;margin:0 0 14px}
+footer ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+footer a:hover{color:#fff}
+footer .flogo{filter:invert(1);height:30px;width:auto;margin-bottom:16px}
+footer .pay{margin-top:44px;padding-top:22px;border-top:1px solid #2e2a26;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:12.5px;color:#958c82}
+
+/* toast mini-cart */
+.toast{position:fixed;right:24px;top:24px;width:360px;max-width:calc(100vw - 32px);background:#fff;border:1px solid var(--line);box-shadow:0 18px 50px rgba(0,0,0,.16);z-index:80;padding:20px;transform:translateY(-12px);opacity:0;pointer-events:none;transition:.25s}
+.toast.show{opacity:1;transform:none;pointer-events:auto}
+.toast .t1{display:flex;justify-content:space-between;align-items:center;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:12px}
+.toast .t1 button{font-size:20px;line-height:1;color:var(--ink)}
+.toast .item{display:flex;justify-content:space-between;gap:12px;font-family:var(--serif);font-size:17px}
+.toast .sub{display:flex;justify-content:space-between;font-size:14px;color:var(--muted);margin:10px 0 14px;padding-top:10px;border-top:1px solid var(--line)}
+.toast .ship{font-size:13.5px;margin-bottom:8px}
+.toast .bar{height:5px;background:var(--bone);border-radius:3px;overflow:hidden;margin-bottom:16px}
+.toast .bar i{display:block;height:100%;background:var(--gold);width:0;transition:width .4s}
+.toast .acts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.toast .acts .btn{padding:13px 10px}
+
+/* CRO notes mode */
+.notes-btn{position:fixed;left:20px;bottom:20px;z-index:90;display:flex;align-items:center;gap:10px;background:#111;color:#fff;padding:12px 18px;border-radius:30px;font-size:13.5px;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+.notes-btn i{width:30px;height:17px;border-radius:9px;background:#555;position:relative;transition:.2s}
+.notes-btn i::after{content:'';position:absolute;top:2px;left:2px;width:13px;height:13px;border-radius:50%;background:#fff;transition:.2s}
+body.notes .notes-btn i{background:var(--note)}
+body.notes .notes-btn i::after{left:15px}
+[data-note]:not(.toast){position:relative}
+body.notes [data-note]{outline:2px dashed var(--note);outline-offset:-3px}
+body.notes [data-note]::before{content:attr(data-n);position:absolute;top:10px;left:10px;z-index:60;width:28px;height:28px;border-radius:50%;background:var(--note);color:#fff;font:600 13px/28px var(--sans);text-align:center}
+body.notes [data-note]::after{content:attr(data-note);position:absolute;top:10px;left:46px;z-index:60;max-width:min(420px,calc(100% - 60px));background:var(--note);color:#fff;font:400 13.5px/1.45 var(--sans);padding:8px 12px;border-radius:6px;box-shadow:0 6px 18px rgba(0,0,0,.18);text-align:left;letter-spacing:0;text-transform:none}
+.placeholder{display:none}
+body.notes .placeholder{display:block;padding:70px 0 40px;text-align:center;color:var(--muted);background:repeating-linear-gradient(45deg,#fbf8f4,#fbf8f4 12px,#f4efe8 12px,#f4efe8 24px)}
+.placeholder strong{display:block;font-family:var(--serif);font-weight:400;font-size:24px;color:var(--ink);margin-bottom:6px}
+
+/* responsive */
+@media (max-width:1080px){
+  nav.main{gap:22px;font-size:14px}
+  .searchbtn{min-width:0}
+  .searchbtn span{display:none}
+}
+@media (max-width:860px){
+  .wrap{padding:0 18px}
+  .concept .wrap{font-size:11.5px;min-height:34px}
+  .concept .hide-m{display:none}
+  .announce .wrap{gap:4px;min-height:auto;padding:9px 12px;font-size:12px}
+  .announce span+span::before{display:none}
+  .announce .hide-m{display:none}
+  .hbar{height:60px}
+  .logo img{height:26px}
+  .searchbtn{display:none}
+  .m-only{display:inline-flex}
+  .d-only{display:none}
+  nav.main{justify-content:flex-start;overflow-x:auto;gap:8px;height:auto;padding:0 18px 12px;scrollbar-width:none;font-size:14px}
+  nav.main::-webkit-scrollbar{display:none}
+  nav.main a{border:1px solid var(--line);border-radius:30px;padding:6px 14px}
+  nav.main a.hot{border-color:var(--note);color:var(--note)}
+  nav.main a.hot::after{display:none}
+  .hero{height:auto;min-height:0;display:flex;flex-direction:column;justify-content:flex-end;aspect-ratio:auto}
+  .hero picture,.hero img{position:absolute}
+  .hero .shade{background:linear-gradient(180deg,rgba(20,14,10,.05) 0%,rgba(20,14,10,.35) 40%,rgba(20,14,10,.82) 100%)}
+  .hero .wrap{height:auto;padding-top:180px;padding-bottom:28px}
+  .hero h1{font-size:36px}
+  .hero p{font-size:16px;margin:12px 0 20px}
+  .hero .ctas .btn{flex:1 1 100%}
+  .hero .assure{gap:10px 16px;margin-top:16px;font-size:12.5px}
+  .trust .wrap{grid-template-columns:1fr 1fr;padding:0}
+  .trust a{padding:16px 14px;border-bottom:1px solid var(--line)}
+  .trust a:nth-child(2n){border-right:0}
+  .trust strong{font-size:15px}
+  .trust small{font-size:12px}
+  section.block{padding:54px 0}
+  .sec-head{flex-direction:column;align-items:flex-start;gap:12px;margin-bottom:24px}
+  .grid{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;margin:0 -18px;padding:0 18px 8px;scrollbar-width:none}
+  .grid::-webkit-scrollbar{display:none}
+  .grid .card{flex:0 0 68%;scroll-snap-align:start}
+  .quick{opacity:1;transform:none;bottom:10px;height:38px;left:auto;right:10px;width:auto;padding:0 14px;font-size:11px}
+  .tiles{grid-template-columns:1fr 1fr;gap:10px}
+  .tile .cap{left:12px;right:12px;bottom:12px}
+  .tile .cap strong{font-size:19px}
+  .tile .cap span{font-size:12px}
+  .tile .cap em{display:none}
+  .maker .wrap,.join .wrap{grid-template-columns:1fr;gap:28px}
+  .facts{gap:20px}
+  .stock ul{font-size:15px;gap:6px 18px}
+  .fgrid{grid-template-columns:1fr 1fr;gap:28px}
+  .fgrid > div:first-child{grid-column:1/-1}
+  .notes-btn{display:none}
+  .facts b{font-size:19px}
+  .toast{right:16px;top:auto;bottom:16px}
+  body.notes [data-note]::after{left:44px;font-size:12.5px}
+}
+@media (hover:none){ .card .media .b{display:none} }
+</style>
+</head>
+<body>
+
+<div class="concept">
+  <div class="wrap">
+    <span><b>Concept mockup</b><span class="hide-m"> &middot; homepage redesign for Sarah Macfadden Jewelry &middot; not the live store</span></span>
+    <span class="rib-r"><span class="hide-m">Prepared by <span class="by">Creative Tugs</span></span><button class="rib-notes" id="ribNotes">Show CRO notes</button></span>
+  </div>
+</div>
+
+<div class="announce" data-n="1" data-note="States the terms the old icons hid: the $200 threshold, ship time and returns.">
+  <div class="wrap">
+    <span>Free shipping on orders over $200</span>
+    <span>In-stock pieces ship within 5 business days</span>
+    <span class="hide-m"><a href="#">20-day returns</a></span>
+  </div>
+</div>
+
+<header class="site" data-n="2" data-note="Best Sellers and Gifts promoted to the top menu. On mobile, the menu is a visible row instead of a hidden hamburger.">
+  <div class="wrap">
+    <div class="hbar">
+      <div class="hleft">
+        <button class="searchbtn d-only" aria-label="Search"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg><span>Search necklaces, rings&hellip;</span></button>
+        <button class="icon m-only" aria-label="Search"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg></button>
+      </div>
+      <a class="logo" href="#" aria-label="Sarah Macfadden Handmade Jewelry"><img src="https://www.sarahmacfaddenjewelry.com/cdn/shop/files/SM-Logo_web_resize1.png?width=600" alt="Sarah Macfadden Handmade Jewelry"></a>
+      <div class="hright">
+        <a class="icon d-only" href="#" aria-label="Account"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></a>
+        <a class="icon" href="#" aria-label="Saved pieces"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-9.2-8.6C1.2 8.2 3 4.8 6.4 4.6c2-.1 3.6 1 4.6 2.6 1-1.6 2.6-2.7 4.6-2.6 3.4.2 5.2 3.6 3.6 6.8C19 15.6 12 20 12 20z"/></svg></a>
+        <a class="icon" href="#" aria-label="Bag"><svg viewBox="0 0 24 24"><path d="M5 8h14l-1 13H6L5 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span class="count" id="bagCount">0</span></a>
+      </div>
+    </div>
+  </div>
+  <nav class="main" aria-label="Main">
+    <a href="#best">Best sellers</a>
+    <a class="hot" href="#gifts">Gifts</a>
+    <a href="#shop">Necklaces</a>
+    <a href="#shop">Earrings</a>
+    <a href="#shop">Bracelets</a>
+    <a href="#shop">Rings</a>
+    <a href="#new">New in</a>
+    <a href="#">Matching sets</a>
+    <a href="#maker">About</a>
+  </nav>
+</header>
+
+<section class="hero" data-n="3" data-note="Hero now has one message and two clear paths. The old hero was a photo with no headline, button or link.">
+  <img src="https://www.sarahmacfaddenjewelry.com/cdn/shop/files/SM-888_2500x1667_4f0e4be0-ba56-46b8-8653-6311441a33d7.jpg?width=2200" srcset="https://www.sarahmacfaddenjewelry.com/cdn/shop/files/SM-888_2500x1667_4f0e4be0-ba56-46b8-8653-6311441a33d7.jpg?width=1000 900w, https://www.sarahmacfaddenjewelry.com/cdn/shop/files/SM-888_2500x1667_4f0e4be0-ba56-46b8-8653-6311441a33d7.jpg?width=2200 1536w" sizes="100vw" alt="Hand-forged sterling silver link necklace worn on the collarbone">
+  <div class="shade"></div>
+  <div class="wrap">
+    <div class="copy">
+      <p class="eyebrow">Handmade in New York City</p>
+      <h1>Forged by hand.<br>Made to be worn every day.</h1>
+      <p>Recycled gold and sterling silver jewelry, shaped piece by piece in our NYC studio, so no two are exactly alike.</p>
+      <div class="ctas">
+        <a class="btn light" href="#best">Shop best sellers</a>
+        <a class="btn ghost" href="#gifts">Find a gift</a>
+      </div>
+      <div class="assure"><span>Free shipping over $200</span><span>Pay in 4 with Shop Pay</span></div>
+    </div>
+  </div>
+</section>
+
+<div class="trust" data-n="4" data-note="Each promise is specific and links to the policy behind it.">
+  <div class="wrap">
+    <a href="#"><svg viewBox="0 0 24 24"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7z"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg><span><strong>Free shipping over $200</strong><small>UPS Ground, <u>see shipping</u></small></span></a>
+    <a href="#"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg><span><strong>Ships in 5 business days</strong><small>Made-to-order pieces in 2&ndash;4 weeks</small></span></a>
+    <a href="#"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v4.5h4.5"/></svg><span><strong>20-day returns</strong><small><u>Read the return policy</u></small></span></a>
+    <a href="#maker"><svg viewBox="0 0 24 24"><path d="M7 11V5.5a1.5 1.5 0 0 1 3 0V10M10 10V4a1.5 1.5 0 0 1 3 0v6M13 10V5a1.5 1.5 0 0 1 3 0v6M16 11V7.5a1.5 1.5 0 0 1 3 0V14a7 7 0 0 1-7 7h-.5A6.5 6.5 0 0 1 6 18l-2.6-4.4a1.5 1.5 0 0 1 2.5-1.6L7 13.5"/></svg><span><strong>Handmade in NYC</strong><small>Recycled gold and sterling silver</small></span></a>
+  </div>
+</div>
+
+<section class="block" id="best" data-n="5" data-note="Real products and prices on the homepage, led by entry prices. Metal options, quick add and save on every card.">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><p class="eyebrow">Most loved</p><h2>Best sellers</h2><p>The pieces chosen most often, from $137.50.</p></div>
+      <a class="link" href="#">Shop all 18 best sellers</a>
+    </div>
+    <div class="grid">
+<article class="card">
+  <div class="mwrap">
+    <a class="media" href="#" aria-label="The Santiago Earrings">
+      <img class="a" src="https://cdn.shopify.com/s/files/1/0588/0168/4631/products/the-santiago-earrings-911160.jpg?width=700" alt="The Santiago Earrings" loading="lazy">
+      <img class="b" src="https://cdn.shopify.com/s/files/1/0588/0168/4631/products/the-santiago-earrings-971060.jpg?width=700" alt="" loading="lazy">
+      <span class="badge">Best seller</span>
+    </a>
+    <button class="heart" aria-label="Save The Santiago Earrings" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-9.2-8.6C1.2 8.2 3 4.8 6.4 4.6c2-.1 3.6 1 4.6 2.6 1-1.6 2.6-2.7 4.6-2.6 3.4.2 5.2 3.6 3.6 6.8C19 15.6 12 20 12 20z"/></svg></button>
+    <button class="quick" data-name="The Santiago Earrings" data-price="137.5">Quick add</button>
+  </div>
+  <div class="info">
+    <h3><a href="#">The Santiago Earrings</a></h3>
+    <div class="row"><span class="price">From $137.50</span><span class="also"><span class="sw sw-silver" title="Sterling silver"></span><span class="sw sw-gold" title="14k gold"></span><span>2 metals</span></span></div>
+  </div>
+</article>
+<article class="card">
+  <div class="mwrap">
+    <a class="media" href="#" aria-label="The Jade Earrings">
+      <img class="a" src="https://cdn.shopify.com/s/files/1/0588/0168/4631/files/The_Jade_1__4000x4000_eef0772f-f2fd-4e97-ad47-2290f1994055.jpg?width=700" alt="The Jade Earrings" loading="lazy">
+      <img class="b" src="https://cdn.shopify.com/s/files/1/0588/0168/4631/files/The_Jade_4000x4000_9266e72d-f5a2-45ce-8a1c-91aa676c8859.jpg?width=700" alt="" loading="lazy">
+      <span class="badge">Best seller</span>
+    </a>
+    <button class="heart" aria-label="Save The Jade Earrings" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-9.2-8.6C1.2 8.2 3 4.8 6.4 4.6c2-.1 3.6 1 4.6 2.6 1-1.6 2.6-2.7 4.6-2.6 3.4.2 5.2 3.6 3.6 6.8C19 15.6 12 20 12 20z"/></svg></button>
+    <button class="quick" data-name="The Jade Earrings" data-price="145">Quick add</button>
+  </div>
+  <div class="info">
+    <h3><a href="#">The Jade Earrings</a></h3>
+    <div class="row"><span class="price">$145</span></div>
+  </div>
+</article>
+<article class="card">
+  <div class="mwrap">
+    <a class="media" href="#" aria-label="The Elsa Earrings">
+      <img class="a" src="https://cdn.shopify.com/s/files/1/0588/0168/4631/products/the-elsa-earrings-264385.jpg?width=700" alt="The Elsa Earrings" loading="lazy">
+      <img class="b" src="https://cdn.shopify.com/s/files/1/0588/0168/4631/products/the-elsa-earrings-906040.jpg?width=700" alt="" loading="lazy">
+      <span class="badge">Best seller</span>
+    </a>
+    <button class="heart" aria-label="Save The Elsa Earrings" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-9.2-8.6C1.2 8.2 3 4.8 6.4 4.6c2-.1 3.6 1 4.6 2.6 1-1.6 2.6-2.7 4.6-2.6 3.4.2 5.2 3.6 3.6 6.8C19 15.6 12 20 12 20z"/></svg></button>
+    <button class="quick" data-name="The Elsa Earrings" data-price="240">Quick add</button>
+  </div>
+  <div class="info">
+    <h3><a href="#">The Elsa Earrings</a></h3>
+    <div class="row"><span class="price">From $240</span><span class="also"><span class="sw sw-silver" title="Sterling silver"></span><span class="sw sw-gold" title="14k gold"></span><span>2 metals</span></span></div>
+  </div>
+</article>
+<article class="card">
+  <div class="mwrap">
+    <a class="media" href="#" aria-label="The Stacking Ring Set">
+      <img class="a" src="https://cdn.shopify.com/s/files/1/0588/0168/4631/products/the-stacking-ring-set-917152.jpg?width=700" alt="The Stacking Ring Set" loading="lazy">
+      <img class="b" src="https://cdn.shopify.com/s/files/1/0588/0168/4631/products/the-stacking-ring-set-813173.jpg?width=700" alt="" loading="lazy">
+      <span class="badge">Best seller</span>
+    </a>
+    <button class="heart" aria-label="Save The Stacking Ring Set" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-9.2-8.6C1.2 8.2 3 4.8 6.4 4.6c2-.1 3.6 1 4.6 2.6 1-1.6 2.6-2.7 4.6-2.6 3.4.2 5.2 3.6 3.6 6.8C19 15.6 12 20 12 20z"/></svg></button>
+    <button class="quick" data-name="The Stacking Ring Set" data-price="240">Quick add</button>
+  </div>
+  <div class="info">
+    <h3><a href="#">The Stacking Ring Set</a></h3>
+    <div class="row"><span class="price">From $240</span><span class="also"><span class="sw sw-silver" title="Sterling silver"></span><span class="sw sw-gold" title="14k gold"></span><span>2 metals</span></span></div>
+  </div>
+</article>
+<article class="card">
+  <div class="mwrap">
+    <a class="media" href="#" aria-label="The Kent Earrings">
+      <img class="a" src="https://cdn.shopify.com/s/files/1/0588/0168/4631/files/The_Kent_4000x4000_211107b9-2a77-4df9-b02b-e32565369a6b.jpg?width=700" alt="The Kent Earrings" loading="lazy">
+      <img class="b" src="https://cdn.shopify.com/s/files/1/0588/0168/4631/products/the-kent-earrings-590746.jpg?width=700" alt="" loading="lazy">
+      <span class="badge">Best seller</span>
+    </a>
+    <button class="heart" aria-label="Save The Kent Earrings" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-9.2-8.6C1.2 8.2 3 4.8 6.4 4.6c2-.1 3.6 1 4.6 2.6 1-1.6 2.6-2.7 4.6-2.6 3.4.2 5.2 3.6 3.6 6.8C19 15.6 12 20 12 20z"/></svg></button>
+    <button class="quick" data-name="The Kent Earrings" data-price="285">Quick add</button>
+  </div>
+  <div class="info">
+    <h3><a href="#">The Kent Earrings</a></h3>
+    <div class="row"><span class="price">From $285</span><span class="also"><span class="sw sw-silver" title="Sterling silver"></span><span class="sw sw-gold" title="14k gold"></span><span>2 metals</span></span></div>
+  </div>
+</article>
+<article class="card">
+  <div class="mwrap">
+    <a class="media" href="#" aria-label="The Angel Necklace">
+      <img class="a" src="https://cdn.shopify.com/s/files/1/0588/0168/4631/files/The_Angel_2__4001x4000_0c73f110-00cb-4c42-a3e0-da0d8b1c0ce5.jpg?width=700" alt="The Angel Necklace" loading="lazy">
+      <img class="b" src="https://cdn.shopify.com/s/files/1/0588/0168/4631/files/The_Angel_4000x4000_39f2503e-2d02-41f4-b813-d0c9ea67c433.jpg?width=700" alt="" loading="lazy">
+      <span class="badge">Best seller</span>
+    </a>
+    <button class="heart" aria-label="Save The Angel Necklace" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-9.2-8.6C1.2 8.2 3 4.8 6.4 4.6c2-.1 3.6 1 4.6 2.6 1-1.6 2.6-2.7 4.6-2.6 3.4.2 5.2 3.6 3.6 6.8C19 15.6 12 20 12 20z"/></svg></button>
+    <button class="quick" data-name="The Angel Necklace" data-price="395">Quick add</button>
+  </div>
+  <div class="info">
+    <h3><a href="#">The Angel Necklace</a></h3>
+    <div class="row"><span class="price">$395</span></div>
+  </div>
+</article>
+<article class="card">
+  <div class="mwrap">
+    <a class="media" href="#" aria-label="The Ruth Ring">
+      <img class="a" src="https://cdn.shopify.com/s/files/1/0588/0168/4631/products/the-ruth-ring-270663.jpg?width=700" alt="The Ruth Ring" loading="lazy">
+      <img class="b" src="https://cdn.shopify.com/s/files/1/0588/0168/4631/products/the-ruth-ring-730834.jpg?width=700" alt="" loading="lazy">
+      <span class="badge">Best seller</span>
+    </a>
+    <button class="heart" aria-label="Save The Ruth Ring" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-9.2-8.6C1.2 8.2 3 4.8 6.4 4.6c2-.1 3.6 1 4.6 2.6 1-1.6 2.6-2.7 4.6-2.6 3.4.2 5.2 3.6 3.6 6.8C19 15.6 12 20 12 20z"/></svg></button>
+    <button class="quick" data-name="The Ruth Ring" data-price="420">Quick add</button>
+  </div>
+  <div class="info">
+    <h3><a href="#">The Ruth Ring</a></h3>
+    <div class="row"><span class="price">From $420</span><span class="also"><span class="sw sw-silver" title="Sterling silver"></span><span class="sw sw-gold" title="14k gold"></span><span>2 metals</span></span></div>
+  </div>
+</article>
+<article class="card">
+  <div class="mwrap">
+    <a class="media" href="#" aria-label="The Cary York Necklace">
+      <img class="a" src="https://cdn.shopify.com/s/files/1/0588/0168/4631/products/the-cary-york-necklace-132628.jpg?width=700" alt="The Cary York Necklace" loading="lazy">
+      <img class="b" src="https://cdn.shopify.com/s/files/1/0588/0168/4631/products/the-cary-york-necklace-245716.jpg?width=700" alt="" loading="lazy">
+      <span class="badge">Best seller</span>
+    </a>
+    <button class="heart" aria-label="Save The Cary York Necklace" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-9.2-8.6C1.2 8.2 3 4.8 6.4 4.6c2-.1 3.6 1 4.6 2.6 1-1.6 2.6-2.7 4.6-2.6 3.4.2 5.2 3.6 3.6 6.8C19 15.6 12 20 12 20z"/></svg></button>
+    <button class="quick" data-name="The Cary York Necklace" data-price="955">Quick add</button>
+  </div>
+  <div class="info">
+    <h3><a href="#">The Cary York Necklace</a></h3>
+    <div class="row"><span class="price">From $955</span><span class="also"><span class="sw sw-silver" title="Sterling silver"></span><span class="sw sw-gold" title="14k gold"></span><span>2 metals</span></span></div>
+  </div>
+</article>
+    </div>
+  </div>
+</section>
+
+<section class="block gifts" id="gifts" data-n="6" data-note="A path for gift shoppers by budget, with lead times stated up front.">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><p class="eyebrow">Gift guide</p><h2>Gifts by price</h2>
+        <div class="giftnote"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>Every piece is handmade. In-stock gifts ship within 5 business days.</div>
+      </div>
+      <a class="link" href="#">See the full gift guide</a>
+    </div>
+    <div class="tiles">
+<a class="tile" href="#"><img src="https://cdn.shopify.com/s/files/1/0588/0168/4631/files/The_Jade_1__4000x4000_eef0772f-f2fd-4e97-ad47-2290f1994055.jpg?width=700" alt="Under $250" loading="lazy"><span class="cap"><strong>Under $250</strong><span>14 pieces</span><em>Shop now &rarr;</em></span></a>
+<a class="tile" href="#"><img src="https://cdn.shopify.com/s/files/1/0588/0168/4631/files/The_Angel_2__4001x4000_0c73f110-00cb-4c42-a3e0-da0d8b1c0ce5.jpg?width=700" alt="$250 to $500" loading="lazy"><span class="cap"><strong>$250 to $500</strong><span>10 pieces</span><em>Shop now &rarr;</em></span></a>
+<a class="tile" href="#"><img src="https://cdn.shopify.com/s/files/1/0588/0168/4631/files/The_Alexi_1__4000x4000_7d96e545-a8c8-4c02-b41f-2aeeb11bf5ae.jpg?width=700" alt="$500 to $1,000" loading="lazy"><span class="cap"><strong>$500 to $1,000</strong><span>10 pieces</span><em>Shop now &rarr;</em></span></a>
+<a class="tile" href="#"><img src="https://cdn.shopify.com/s/files/1/0588/0168/4631/files/SM-213_2667x4000_f9ff3a75-0732-46e2-8f18-3c72c933128c.jpg?width=700" alt="Statement pieces" loading="lazy"><span class="cap"><strong>Statement pieces</strong><span>$1,000 and up · 26 pieces</span><em>Shop now &rarr;</em></span></a>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="shop" data-n="7" data-note="One category row instead of the two duplicate rows on the current page.">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><p class="eyebrow">Shop by category</p><h2>Find your piece</h2></div>
+      <a class="link" href="#">Shop all 60 pieces</a>
+    </div>
+    <div class="tiles">
+<a class="tile cat" href="#"><img src="https://cdn.shopify.com/s/files/1/0588/0168/4631/files/The_White_Gold_Tassel_3999x4000_3c01dcbf-3fd1-426b-8277-37e6e0cd5416.jpg?width=700" alt="Necklaces" loading="lazy"><span class="cap"><strong>Necklaces</strong><em>Shop now &rarr;</em></span></a>
+<a class="tile cat" href="#"><img src="https://www.sarahmacfaddenjewelry.com/cdn/shop/collections/SM-198_2667x4000_3418220a-5a37-4626-8a3f-838b85541031.jpg?width=700" alt="Earrings" loading="lazy"><span class="cap"><strong>Earrings</strong><em>Shop now &rarr;</em></span></a>
+<a class="tile cat" href="#"><img src="https://www.sarahmacfaddenjewelry.com/cdn/shop/collections/SM-595_2500x3750_f761c37c-6afb-4fb1-848e-d6c011a9e717.jpg?width=700" alt="Bracelets" loading="lazy"><span class="cap"><strong>Bracelets</strong><em>Shop now &rarr;</em></span></a>
+<a class="tile cat" href="#"><img src="https://www.sarahmacfaddenjewelry.com/cdn/shop/collections/SM-664_2500x3750_ec9334b4-78ba-4866-a326-479f68662120.jpg?width=700" alt="Rings" loading="lazy"><span class="cap"><strong>Rings</strong><em>Shop now &rarr;</em></span></a>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="new" style="padding-top:0" data-n="8" data-note="New pieces shown with prices, instead of category tiles labelled &ldquo;New In&rdquo;.">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><p class="eyebrow">Just finished</p><h2>New in the studio</h2></div>
+      <a class="link" href="#">Shop everything new</a>
+    </div>
+    <div class="grid">
+<article class="card">
+  <div class="mwrap">
+    <a class="media" href="#" aria-label="The Clasp Ring">
+      <img class="a" src="https://cdn.shopify.com/s/files/1/0588/0168/4631/files/The_Clasp_Ring_4000x4000_6e3f629c-82aa-4208-8adf-5049922765e4.jpg?width=700" alt="The Clasp Ring" loading="lazy">
+      <img class="b" src="https://cdn.shopify.com/s/files/1/0588/0168/4631/files/The_Clasp_Ring_front_4000x4000_4c777ddb-abdf-473a-bc2a-28c991bcc912.jpg?width=700" alt="" loading="lazy">
+      <span class="badge">New</span>
+    </a>
+    <button class="heart" aria-label="Save The Clasp Ring" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-9.2-8.6C1.2 8.2 3 4.8 6.4 4.6c2-.1 3.6 1 4.6 2.6 1-1.6 2.6-2.7 4.6-2.6 3.4.2 5.2 3.6 3.6 6.8C19 15.6 12 20 12 20z"/></svg></button>
+    <button class="quick" data-name="The Clasp Ring" data-price="175">Quick add</button>
+  </div>
+  <div class="info">
+    <h3><a href="#">The Clasp Ring</a></h3>
+    <div class="row"><span class="price">$175</span></div>
+  </div>
+</article>
+<article class="card">
+  <div class="mwrap">
+    <a class="media" href="#" aria-label="The Rocky Ring">
+      <img class="a" src="https://cdn.shopify.com/s/files/1/0588/0168/4631/files/The_Rocky_4000x4000_0f411832-b901-45b6-85ab-8911bb2a933a.jpg?width=700" alt="The Rocky Ring" loading="lazy">
+      <img class="b" src="https://cdn.shopify.com/s/files/1/0588/0168/4631/files/The_Rocky_Ring_side_4000x4000_bc8d2810-30d9-44e3-ab8c-66568d75d58b.jpg?width=700" alt="" loading="lazy">
+      <span class="badge">New</span>
+    </a>
+    <button class="heart" aria-label="Save The Rocky Ring" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-9.2-8.6C1.2 8.2 3 4.8 6.4 4.6c2-.1 3.6 1 4.6 2.6 1-1.6 2.6-2.7 4.6-2.6 3.4.2 5.2 3.6 3.6 6.8C19 15.6 12 20 12 20z"/></svg></button>
+    <button class="quick" data-name="The Rocky Ring" data-price="460">Quick add</button>
+  </div>
+  <div class="info">
+    <h3><a href="#">The Rocky Ring</a></h3>
+    <div class="row"><span class="price">From $460</span></div>
+  </div>
+</article>
+<article class="card">
+  <div class="mwrap">
+    <a class="media" href="#" aria-label="The Alexi Bracelet">
+      <img class="a" src="https://cdn.shopify.com/s/files/1/0588/0168/4631/files/The_Alexi_1__4000x4000_7d96e545-a8c8-4c02-b41f-2aeeb11bf5ae.jpg?width=700" alt="The Alexi Bracelet" loading="lazy">
+      <img class="b" src="https://cdn.shopify.com/s/files/1/0588/0168/4631/files/The_Alexi_2__4000x4000_d428a549-6917-4afc-85a7-ef9d5e65139f.jpg?width=700" alt="" loading="lazy">
+      <span class="badge">New</span>
+    </a>
+    <button class="heart" aria-label="Save The Alexi Bracelet" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-9.2-8.6C1.2 8.2 3 4.8 6.4 4.6c2-.1 3.6 1 4.6 2.6 1-1.6 2.6-2.7 4.6-2.6 3.4.2 5.2 3.6 3.6 6.8C19 15.6 12 20 12 20z"/></svg></button>
+    <button class="quick" data-name="The Alexi Bracelet" data-price="515">Quick add</button>
+  </div>
+  <div class="info">
+    <h3><a href="#">The Alexi Bracelet</a></h3>
+    <div class="row"><span class="price">$515</span></div>
+  </div>
+</article>
+<article class="card">
+  <div class="mwrap">
+    <a class="media" href="#" aria-label="The Evelyn Bracelet">
+      <img class="a" src="https://cdn.shopify.com/s/files/1/0588/0168/4631/files/The_Evelyn_Oxidized_4000x4000_6c7499ae-fd8c-4d16-86c0-5247b67f77e3.jpg?width=700" alt="The Evelyn Bracelet" loading="lazy">
+      <img class="b" src="https://cdn.shopify.com/s/files/1/0588/0168/4631/files/The_Evelyn_Oxidized_Bracelet_front_4000x4000_6c12e5a7-5c59-45de-a55d-dd876c8d4072.jpg?width=700" alt="" loading="lazy">
+      <span class="badge">New</span>
+    </a>
+    <button class="heart" aria-label="Save The Evelyn Bracelet" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-9.2-8.6C1.2 8.2 3 4.8 6.4 4.6c2-.1 3.6 1 4.6 2.6 1-1.6 2.6-2.7 4.6-2.6 3.4.2 5.2 3.6 3.6 6.8C19 15.6 12 20 12 20z"/></svg></button>
+    <button class="quick" data-name="The Evelyn Bracelet" data-price="615">Quick add</button>
+  </div>
+  <div class="info">
+    <h3><a href="#">The Evelyn Bracelet</a></h3>
+    <div class="row"><span class="price">From $615</span><span class="also"><span class="sw sw-silver" title="Sterling silver"></span><span class="sw sw-oxidized" title="Oxidized silver"></span><span>2 metals</span></span></div>
+  </div>
+</article>
+    </div>
+  </div>
+</section>
+
+<section class="block maker" id="maker" data-n="9" data-note="The maker story now ends in two actions.">
+  <div class="wrap">
+    <img src="https://www.sarahmacfaddenjewelry.com/cdn/shop/files/sarah_photo.jpg?width=1100" alt="Sarah Macfadden by a river in Montana" loading="lazy">
+    <div>
+      <p class="eyebrow">Meet the maker</p>
+      <h2>Crafted by hand.<br>Inspired by nature.</h2>
+      <p>Born and raised in Montana, Sarah Macfadden has spent nearly two decades creating handcrafted jewelry inspired by the natural world. Each piece is forged in sterling silver and gold, combining organic forms with time-honored techniques, so every piece is truly one of a kind.</p>
+      <div class="facts"><div><b>Nearly 20 years</b><span>at the bench</span></div><div><b>Recycled</b><span>gold and silver</span></div><div><b>NYC</b><span>studio</span></div></div>
+      <div class="ctas"><a class="btn dark" href="#">Meet Sarah</a><a class="btn line" href="#best">Shop her signature pieces</a></div>
+    </div>
+  </div>
+</section>
+
+<div class="stock" data-n="10" data-note="The store's real stockist list as social proof, until customer reviews are collected.">
+  <div class="wrap">
+    <p class="eyebrow">Also found at</p>
+    <ul><li>ABC Carpet &amp; Home</li><li>The Conservatory</li><li>Peridot Fine Jewelry</li><li>Sloan/Hall</li><li>Gallery 360</li><li>Urbaine Home</li></ul>
+  </div>
+</div>
+
+<div class="placeholder" data-n="11" data-note="Reserved for customer reviews once a review app is collecting them. Only real reviews go here.">
+  <strong>Customer reviews</strong>
+  This space is held for real reviews once they are collected after delivery.
+</div>
+
+<section class="block join" data-n="12" data-note="A clear reason to join, instead of a footer field with no benefit.">
+  <div class="wrap">
+    <div>
+      <p class="eyebrow" style="color:#e9c98f">The studio list</p>
+      <h2>Be first to see new pieces</h2>
+      <p>One-of-a-kind pieces don&rsquo;t last. Join to hear about them before anyone else.</p>
+      <ul><li>Early access to new work from the studio</li><li>The holiday gift guide, sent to your inbox</li></ul>
+    </div>
+    <div>
+      <form id="joinForm"><input type="email" placeholder="Your email address" aria-label="Email address" required><button class="btn light" type="submit">Join</button></form>
+      <div class="fine">Unsubscribe anytime.</div>
+      <div class="ok" id="joinOk">Thanks! This is a mockup, so nothing was sent or saved.</div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="fgrid">
+      <div><img class="flogo" src="https://www.sarahmacfaddenjewelry.com/cdn/shop/files/SM-Logo_web_resize1.png?width=600" alt="Sarah Macfadden Handmade Jewelry"><p style="margin:0;max-width:320px;color:#a89f95">Recycled gold and sterling silver jewelry, handmade in New York City.</p></div>
+      <div><h4>Shop</h4><ul><li><a href="#best">Best sellers</a></li><li><a href="#gifts">Gifts by price</a></li><li><a href="#new">New in</a></li><li><a href="#">Matching sets</a></li><li><a href="#shop">All jewelry</a></li></ul></div>
+      <div><h4>Help</h4><ul><li><a href="#">Shipping</a></li><li><a href="#">20-day returns</a></li><li><a href="#">Ring size guide</a></li><li><a href="#">Product care</a></li><li><a href="#">Contact us</a></li></ul></div>
+      <div><h4>About</h4><ul><li><a href="#maker">Meet Sarah</a></li><li><a href="#">Stockists</a></li><li><a href="#">Instagram</a></li></ul></div>
+    </div>
+    <div class="pay"><span>&copy; 2026 Sarah Macfadden Jewelry &middot; Concept mockup by Creative Tugs</span><span>Shop Pay &middot; Apple Pay &middot; Google Pay &middot; PayPal &middot; Visa &middot; Mastercard &middot; Amex</span></div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite" data-n="13" data-note="The added-to-bag message now shows price, subtotal and free-shipping progress.">
+  <div class="t1"><span>&#10003; Added to your bag</span><button aria-label="Close" id="toastClose">&times;</button></div>
+  <div class="item"><span id="tName"></span><span id="tPrice"></span></div>
+  <div class="sub"><span>Subtotal</span><span id="tSub"></span></div>
+  <div class="ship" id="tShip"></div>
+  <div class="bar"><i id="tBar"></i></div>
+  <div class="acts"><a class="btn line" href="#">View bag</a><a class="btn dark" href="#">Checkout</a></div>
+</div>
+
+<button class="notes-btn" id="notesBtn" aria-pressed="false"><i></i><span>Show CRO notes</span></button>
+
+<script>
+(function(){
+  var fmt=function(n){return '$'+n.toLocaleString('en-US',{minimumFractionDigits:n%1?2:0,maximumFractionDigits:2});};
+  var sub=0,count=0,timer;
+  var toast=document.getElementById('toast');
+  document.querySelectorAll('.quick').forEach(function(b){
+    b.addEventListener('click',function(){
+      var p=parseFloat(b.dataset.price); sub+=p; count++;
+      document.getElementById('bagCount').textContent=count;
+      document.getElementById('tName').textContent=b.dataset.name;
+      document.getElementById('tPrice').textContent=fmt(p);
+      document.getElementById('tSub').textContent=fmt(sub);
+      var left=200-sub;
+      document.getElementById('tShip').innerHTML= left>0 ? 'You&rsquo;re <b>'+fmt(left)+'</b> away from free shipping' : '<b>Free UPS Ground shipping</b> is unlocked';
+      document.getElementById('tBar').style.width=Math.min(100,sub/2)+'%';
+      toast.classList.add('show'); clearTimeout(timer);
+      if(!document.body.classList.contains('notes')) timer=setTimeout(function(){toast.classList.remove('show');},6000);
+    });
+  });
+  document.getElementById('toastClose').addEventListener('click',function(){toast.classList.remove('show');});
+  document.querySelectorAll('.heart').forEach(function(h){h.addEventListener('click',function(){h.setAttribute('aria-pressed',h.getAttribute('aria-pressed')==='true'?'false':'true');});});
+  document.querySelectorAll('a[href="#"]').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();});});
+  document.getElementById('joinForm').addEventListener('submit',function(e){e.preventDefault();document.getElementById('joinOk').style.display='block';});
+  var nb=document.getElementById('notesBtn'), rb=document.getElementById('ribNotes');
+  function toggleNotes(){
+    var on=document.body.classList.toggle('notes');
+    nb.setAttribute('aria-pressed',on); nb.querySelector('span').textContent=on?'Hide CRO notes':'Show CRO notes'; rb.textContent=on?'Hide CRO notes':'Show CRO notes';
+    if(on && innerWidth>860){ document.getElementById('tName').textContent='The Jade Earrings'; document.getElementById('tPrice').textContent='$145'; document.getElementById('tSub').textContent=fmt(sub||145); var l=200-(sub||145); document.getElementById('tShip').innerHTML=l>0?'You&rsquo;re <b>'+fmt(l)+'</b> away from free shipping':'<b>Free UPS Ground shipping</b> is unlocked'; document.getElementById('tBar').style.width=Math.min(100,(sub||145)/2)+'%'; toast.classList.add('show'); }
+    else toast.classList.remove('show');
+  }
+  nb.addEventListener('click',toggleNotes); rb.addEventListener('click',toggleNotes);
+  if(location.hash==='#notes') toggleNotes();
+})();
+</script>
+</body>
+</html>
